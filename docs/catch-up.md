@@ -17,7 +17,9 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
 - Repository: https://github.com/Aaryan-Manukonda/habitsdaily
 - Project folder on my computer: Documents\Git Repos\habitsdaily
 - Issues: https://github.com/Aaryan-Manukonda/habitsdaily/issues (#2 to #6)
-- Pull requests: #1 landing page https://github.com/Aaryan-Manukonda/habitsdaily/pull/1
+- Pull requests: #1 landing page https://github.com/Aaryan-Manukonda/habitsdaily/pull/1 (into dev);
+  #7 water screen https://github.com/Aaryan-Manukonda/habitsdaily/pull/7 (into main by mistake, see Step 15)
+- Tip: before "Create pull request", always check the base box says dev.
 - Dev address: _later (Week 4)_
 - Test address: _later (Week 4)_
 - Production address: _later (Week 4)_
@@ -54,7 +56,20 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
 - [ ] 15. Build each main screen (one feature branch each)
   - Screens: Water (/app/water, #2 + #3), Medicines (/app/medicines, #4 + #5), Today summary (/app, #6)
   - No qa-tester agent yet (Step 13 skipped): Claude writes the edge-case tests
-  - [ ] Water screen: built, 36 tests pass, checked in browser and phone size; pull request into dev
+  - [x] Water screen: built, 36 tests pass, checked in browser and phone size
+  - [ ] Water screen into dev. PR #7 was merged into MAIN by mistake (base was main). Fix in progress:
+        branch feature/sync-water-screen (made from main) is pushed. NEXT: open
+        https://github.com/Aaryan-Manukonda/habitsdaily/compare/dev...feature/sync-water-screen?expand=1
+        check "base: dev", title "chore: bring water screen into dev", create, merge, delete branch.
+        Then: switch to dev, pull, check dev and main match.
+        (Note for Claude: this file has uncommitted edits on feature/sync-water-screen; carry them
+        safely to dev, e.g. git stash, switch, pull, git stash pop, and commit them on the next feature branch.)
+  - [x] Medicines screen (/app/medicines, #4 + #5) and Today summary (/app, #6): built together on
+        feature/medicines-and-today (made from feature/sync-water-screen, so it also contains the Water screen).
+        74 tests pass. Built the night before my presentation. Checked in the browser.
+        Changes I asked for: page links look like buttons; examples are Vitamin D, Iron supplements, Vitamin B12.
+  - [ ] Checked in browser and phone size; pull request feature/medicines-and-today into dev (this one PR also
+        brings the Water screen into dev, so the sync-water-screen PR is no longer needed: close it or skip it)
 - [ ] 16. About page
 
 ### Week 4: Put my app on the internet

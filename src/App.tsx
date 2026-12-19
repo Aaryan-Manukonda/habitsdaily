@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
-import AppPage from './pages/AppPage'
 import LandingPage from './pages/LandingPage'
+import MedicinesPage from './pages/MedicinesPage'
+import TodayPage from './pages/TodayPage'
 import WaterPage from './pages/WaterPage'
 
 function App() {
@@ -10,8 +11,9 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/app" element={<AppPage />} />
+          <Route path="/app" element={<TodayPage />} />
           <Route path="/app/water" element={<WaterPage />} />
+          <Route path="/app/medicines" element={<MedicinesPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

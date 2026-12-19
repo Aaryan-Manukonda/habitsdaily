@@ -21,6 +21,11 @@ export function todayString(now: Date = new Date()): string {
   return `${year}-${month}-${day}`
 }
 
+/** For example "5 of 8 glasses" or "0 of 1 glass". */
+export function glassesText(day: WaterDay): string {
+  return `${day.glasses} of ${day.goal} ${day.goal === 1 ? 'glass' : 'glasses'}`
+}
+
 export function addGlass(day: WaterDay): WaterDay {
   return { ...day, glasses: day.glasses + 1 }
 }

@@ -3,6 +3,7 @@ import { mockWaterDay } from '../mocks/water'
 import {
   addGlass,
   DEFAULT_GOAL,
+  glassesText,
   loadWaterDay,
   parseGoal,
   saveWaterDay,
@@ -14,6 +15,15 @@ import {
 describe('todayString', () => {
   it('formats a date as YYYY-MM-DD with leading zeros', () => {
     expect(todayString(new Date(2026, 0, 5))).toBe('2026-01-05')
+  })
+})
+
+describe('glassesText', () => {
+  it('writes the count and goal', () => {
+    expect(glassesText(mockWaterDay)).toBe('3 of 8 glasses')
+    expect(glassesText({ ...mockWaterDay, glasses: 0, goal: 1 })).toBe(
+      '0 of 1 glass',
+    )
   })
 })
 

@@ -1,34 +1,23 @@
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { buttonLinkClass } from '../components/styles'
+import { useWaterDay } from '../lib/useWaterDay'
 import {
   addGlass,
+  glassesText,
   GOAL_ERROR,
-  loadWaterDay,
   parseGoal,
-  saveWaterDay,
-  todayString,
   undoGlass,
-  type WaterDay,
 } from '../lib/water'
 
-function glassWord(count: number): string {
-  return count === 1 ? 'glass' : 'glasses'
-}
-
 function WaterPage() {
-  const [day, setDay] = useState<WaterDay>(() =>
-    loadWaterDay(window.localStorage, todayString()),
-  )
+  const [day, setDay] = useWaterDay()
   const [goalInput, setGoalInput] = useState(String(day.goal))
   const [goalError, setGoalError] = useState<string | null>(null)
   const [goalSaved, setGoalSaved] = useState(false)
   const goalInputId = useId()
   const goalHintId = useId()
   const goalErrorId = useId()
-
-  useEffect(() => {
-    saveWaterDay(window.localStorage, day)
-  }, [day])
 
   function handleGoalSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -60,10 +49,9 @@ function WaterPage() {
         >
           Today
         </h2>
-        <p
-          aria-live="polite"
-          className="mt-2 text-4xl font-bold text-sky-800"
-        >{`${day.glasses} of ${day.goal} ${glassWord(day.goal)}`}</p>
+        <p aria-live="polite" className="mt-2 text-4xl font-bold text-sky-800">
+          {glassesText(day)}
+        </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"
@@ -144,10 +132,8 @@ function WaterPage() {
         </form>
       </section>
 
-      <Link
-        to="/app"
-        className="mt-8 inline-block text-sky-800 underline hover:text-sky-900"
-      >
+      <Link to="/app" className={`mt-8 ${buttonLinkClass}`}>
+        <span aria-hidden="true">← </span>
         Back to Today
       </Link>
     </main>
