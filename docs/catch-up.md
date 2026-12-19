@@ -18,7 +18,8 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
 - Project folder on my computer: Documents\Git Repos\habitsdaily
 - Issues: https://github.com/Aaryan-Manukonda/habitsdaily/issues (#2 to #6)
 - Pull requests: #1 landing page https://github.com/Aaryan-Manukonda/habitsdaily/pull/1 (into dev);
-  #7 water screen https://github.com/Aaryan-Manukonda/habitsdaily/pull/7 (into main by mistake, see Step 15)
+  #7 water screen https://github.com/Aaryan-Manukonda/habitsdaily/pull/7 (into main by mistake, see Step 15);
+  #8 medicines + Today summary https://github.com/Aaryan-Manukonda/habitsdaily/pull/8 (into dev)
 - Tip: before "Create pull request", always check the base box says dev.
 - Dev address: _later (Week 4)_
 - Test address: _later (Week 4)_
@@ -53,27 +54,23 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
   - SKIPPED FOR NOW (my choice). Come back to it: needs Week3_Demo_Agents_Prompt.txt. Steps 14 and 15 need these agents.
 - [x] 14. User stories and acceptance criteria for each Issue
   - Written by Claude in chat (no product-manager agent yet, Step 13 skipped) and posted as comments on Issues #2 to #6
-- [ ] 15. Build each main screen (one feature branch each)
+- [x] 15. Build each main screen (one feature branch each)
   - Screens: Water (/app/water, #2 + #3), Medicines (/app/medicines, #4 + #5), Today summary (/app, #6)
-  - No qa-tester agent yet (Step 13 skipped): Claude writes the edge-case tests
-  - [x] Water screen: built, 36 tests pass, checked in browser and phone size
-  - [ ] Water screen into dev. PR #7 was merged into MAIN by mistake (base was main). Fix in progress:
-        branch feature/sync-water-screen (made from main) is pushed. NEXT: open
-        https://github.com/Aaryan-Manukonda/habitsdaily/compare/dev...feature/sync-water-screen?expand=1
-        check "base: dev", title "chore: bring water screen into dev", create, merge, delete branch.
-        Then: switch to dev, pull, check dev and main match.
-        (Note for Claude: this file has uncommitted edits on feature/sync-water-screen; carry them
-        safely to dev, e.g. git stash, switch, pull, git stash pop, and commit them on the next feature branch.)
-  - [x] Medicines screen (/app/medicines, #4 + #5) and Today summary (/app, #6): built together on
-        feature/medicines-and-today (made from feature/sync-water-screen, so it also contains the Water screen).
-        74 tests pass. Built the night before my presentation. Checked in the browser.
+  - No qa-tester agent yet (Step 13 skipped): Claude wrote the edge-case tests
+  - [x] Water screen: PR #7, merged into MAIN by mistake (base was main)
+  - [x] Medicines screen + Today summary: PR #8 into dev. It also brought the Water screen into dev,
+        so dev now contains everything on main again. 74 tests pass. Built the night before my presentation.
         Changes I asked for: page links look like buttons; examples are Vitamin D, Iron supplements, Vitamin B12.
-  - [ ] Checked in browser and phone size; pull request feature/medicines-and-today into dev (this one PR also
-        brings the Water screen into dev, so the sync-water-screen PR is no longer needed: close it or skip it)
+  - Note: the uncommitted edits in this file are on dev; commit them on the next feature branch.
+  - Old branches still on GitHub (safe to delete): feature/landing-page, feature/water-screen,
+    feature/sync-water-screen, feature/medicines-and-today
 - [ ] 16. About page
 
 ### Week 4: Put my app on the internet
 - [ ] 17. Netlify project (manual deploy), Project ID, access token into GitHub secrets
+  - [x] Added public/_redirects so refreshing /app pages works on Netlify (feature/netlify-redirects)
+  - [ ] Manual deploy: drag the dist folder onto Netlify, rename the project
+  - [ ] Project ID copied; personal access token pasted ONLY into GitHub secrets (can wait until Step 18)
 - [ ] 18. GitHub secrets, environments and variables
 - [ ] 19. Pipeline on feature/pipeline, check dev address and /api/health
 - [ ] 20. Release: dev into test, then test into main
