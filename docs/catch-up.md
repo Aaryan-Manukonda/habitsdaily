@@ -65,6 +65,12 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
   - Old branches still on GitHub (safe to delete): feature/landing-page, feature/water-screen,
     feature/sync-water-screen, feature/medicines-and-today
 - [ ] 16. About page
+  - [x] Built on feature/about-learn-pages (made from feature/netlify-redirects): /about page, plus a /learn page
+        (why people forget water and medicines, how the app helps) and a menu bar (Tracker, Learn, About).
+        "Get started" goes straight to the tracker. 80 tests pass.
+  - [ ] Checked in browser; pull request into dev (this PR also includes the Netlify redirect file)
+- [ ] Extra: Google sign-in is saved on branch feature/google-sign-in (commit 00b87d4), NOT merged.
+      It waits for a Google OAuth Client ID (public) in src/config.ts. Never use the client secret.
 
 ### Week 4: Put my app on the internet
 - [ ] 17. Netlify project (manual deploy), Project ID, access token into GitHub secrets
