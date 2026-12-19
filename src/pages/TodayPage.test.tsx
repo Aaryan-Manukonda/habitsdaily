@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
+import { loadUser, saveUser } from '../lib/auth'
 import { saveMedicines } from '../lib/medicines'
 import { ALL_DONE_MESSAGE } from '../lib/summary'
 import { saveWaterDay, todayString } from '../lib/water'
@@ -97,6 +98,20 @@ describe('TodayPage', () => {
     expect(
       screen.getByText('5 of 8 glasses').closest('[aria-live="polite"]'),
     ).not.toBeNull()
+  })
+
+  it('says hello to a signed-in user and signs out', async () => {
+    seed()
+    saveUser(window.sessionStorage, { firstName: 'Mark' })
+    renderPage()
+    expect(screen.getByText(/Hi, Mark/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    expect(screen.queryByText(/Hi, Mark/)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+      'href',
+      '/signin',
+    )
+    expect(loadUser(window.sessionStorage)).toBeNull()
   })
 
   it('gives no health advice', () => {

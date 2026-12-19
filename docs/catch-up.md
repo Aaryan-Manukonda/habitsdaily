@@ -65,6 +65,13 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
   - Old branches still on GitHub (safe to delete): feature/landing-page, feature/water-screen,
     feature/sync-water-screen, feature/medicines-and-today
 - [ ] 16. About page
+- [ ] Extra (my request): Google sign-in on feature/google-sign-in (made from feature/netlify-redirects).
+  - [x] Code built: /signin page with Google button, "Hi, <first name>" + Sign out on Today, "Continue without
+        signing in". Keeps ONLY the first name in sessionStorage. No packages added. 89 tests pass.
+  - [ ] Google Cloud: OAuth Client ID created (public, goes in src/config.ts). NEVER use or paste the client secret.
+  - [ ] Authorized JavaScript origins: http://localhost, http://localhost:5173, and the Netlify address
+  - [ ] Tested in browser; commit; pull request into dev; rebuild dist and upload to Netlify again
+  - Note: without a server this sign-in only says hello; it does not protect data (real sign-in needs a server, later week)
 
 ### Week 4: Put my app on the internet
 - [ ] 17. Netlify project (manual deploy), Project ID, access token into GitHub secrets

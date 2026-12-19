@@ -33,7 +33,7 @@ function LandingPage() {
           off the medicines they have taken today.
         </p>
         <Link
-          to="/app"
+          to="/signin"
           className="mt-8 inline-block rounded-lg bg-sky-700 px-6 py-3 text-lg font-semibold text-white hover:bg-sky-800 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-900"
         >
           Get started

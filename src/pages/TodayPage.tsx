@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import MedicineChecklist from '../components/MedicineChecklist'
 import { buttonLinkClass } from '../components/styles'
+import { clearUser, loadUser, type SignedInUser } from '../lib/auth'
+import { googleSignOut } from '../lib/google'
 import { toggleTaken } from '../lib/medicines'
 import { ALL_DONE_MESSAGE, isAllDone, medicinesText } from '../lib/summary'
 import { useMedicines } from '../lib/useMedicines'
@@ -13,11 +16,40 @@ const linkClass = `mt-4 ${buttonLinkClass}`
 function TodayPage() {
   const [water, setWater] = useWaterDay()
   const [medicines, setMedicines] = useMedicines()
+  const [user, setUser] = useState<SignedInUser | null>(() =>
+    loadUser(window.sessionStorage),
+  )
   const allDone = isAllDone(water, medicines)
+
+  function handleSignOut() {
+    clearUser(window.sessionStorage)
+    googleSignOut()
+    setUser(null)
+  }
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-sky-800">Today</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold text-sky-800">Today</h1>
+        {user ? (
+          <div className="flex items-center gap-3">
+            <p className="text-lg text-slate-900">
+              Hi, {user.firstName} <span aria-hidden="true">👋</span>
+            </p>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="rounded-lg border-2 border-sky-700 bg-white px-4 py-1.5 font-semibold text-sky-800 hover:bg-sky-50 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-900"
+            >
+              Sign out
+            </button>
+          </div>
+        ) : (
+          <Link to="/signin" className={buttonLinkClass}>
+            Sign in
+          </Link>
+        )}
+      </div>
 
       <section aria-labelledby="summary-heading" className={cardClass}>
         <h2
