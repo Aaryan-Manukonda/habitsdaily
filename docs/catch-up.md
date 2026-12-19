@@ -1,0 +1,55 @@
+# Catch-up: Weeks 1 to 4
+
+To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
+
+## About me and my app
+
+- App idea: a daily health tracker that counts how much water I drink each day and reminds me which medicines I have to take. (No doses, no medical advice, fake data only.)
+- App name: HabitsDaily (repository name: habitsdaily)
+- Brief: approved, saved in docs/brief.md
+- GitHub username: Aaryan-Manukonda
+- Computer: Windows
+- Installed: Git 2.56.0, Node.js 26.13.0, npm 11.20.0
+- Git commit name: Aaryan Manukonda; commit email: GitHub noreply address (set in Step 3)
+
+## Links
+
+- Repository: https://github.com/Aaryan-Manukonda/habitsdaily
+- Project folder on my computer: Documents\Git Repos\habitsdaily
+- Dev address: _later (Week 4)_
+- Test address: _later (Week 4)_
+- Production address: _later (Week 4)_
+
+## Checklist
+
+### Week 1: Setup and my idea
+- [x] 1. Check Git and Node.js are installed
+- [x] 2. Write the product brief (5 questions first)
+
+### Week 2: Git, GitHub and my project
+- [x] 3. Set up Git name and GitHub noreply email
+- [x] 4. Create the repository on GitHub and clone it in VS Code (move this file there)
+- [x] 5. Scaffold the app (React, Vite, TypeScript, Tailwind, Router, ESLint, Prettier, Vitest)
+  - Note: we use TypeScript 6.0 (not 7) because typescript-eslint does not support 7 yet. All checks passed.
+- [x] 6. Start the app and open http://localhost:5173
+  - Note: Windows blocked npm in PowerShell at first. Fixed by setting the execution policy to RemoteSigned for my user only.
+- [x] 7. Create CLAUDE.md
+- [x] 8. Create .claude/settings.json, docs/brief.md, pull request template, check .gitignore
+- [ ] 9. Commit the setup on main and push
+- [ ] 10. Create the dev and test branches
+- [ ] 11. Landing page on feature/landing-page, pull request into dev
+- [ ] 12. One GitHub Issue per main feature
+
+### Week 3: Specs, my AI team and my screens
+- [ ] 13. AI team agents on feature/ai-team, then start a new conversation
+- [ ] 14. User stories and acceptance criteria for each Issue
+- [ ] 15. Build each main screen (one feature branch each)
+- [ ] 16. About page
+
+### Week 4: Put my app on the internet
+- [ ] 17. Netlify project (manual deploy), Project ID, access token into GitHub secrets
+- [ ] 18. GitHub secrets, environments and variables
+- [ ] 19. Pipeline on feature/pipeline, check dev address and /api/health
+- [ ] 20. Release: dev into test, then test into main
+- [ ] 21. Branch ruleset "protect-main-test-dev"
+- [ ] 22. Status badge and "How we ship" in README.md
