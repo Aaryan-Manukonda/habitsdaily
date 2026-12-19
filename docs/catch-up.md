@@ -35,9 +35,12 @@ To continue in a new conversation, paste: "Read docs/catch-up.md and continue."
   - Note: Windows blocked npm in PowerShell at first. Fixed by setting the execution policy to RemoteSigned for my user only.
 - [x] 7. Create CLAUDE.md
 - [x] 8. Create .claude/settings.json, docs/brief.md, pull request template, check .gitignore
-- [ ] 9. Commit the setup on main and push
-- [ ] 10. Create the dev and test branches
+- [x] 9. Commit the setup on main and push (commit 2780125)
+- [x] 10. Create the dev and test branches
 - [ ] 11. Landing page on feature/landing-page, pull request into dev
+  - [x] Landing page built and checked in the browser (clearer blue background)
+  - [x] Branch committed and published
+  - [ ] Pull request opened (base: dev), buddy looked, merged; switched to dev and pulled
 - [ ] 12. One GitHub Issue per main feature
 
 ### Week 3: Specs, my AI team and my screens
